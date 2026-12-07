@@ -1,0 +1,46 @@
+{
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8787,
+    "allowedHosts": ["127.0.0.1", "localhost", "agents.example.com"],
+    "allowNonLoopback": false
+  },
+  "auth": {
+    "tokenFile": "${APPDATA}/local-agents-mcp/token"
+  },
+  "logging": {
+    "directory": "D:\\DEBUGGING LOGS"
+  },
+  "safety": {
+    "directoryAllowlist": [],
+    "maxOutputChars": 100000,
+    "requestTimeoutMs": 120000,
+    "codexTimeoutMs": 1800000,
+    "maxToolWaitMs": 25000,
+    "maxConcurrentCodex": 2
+  },
+  "backends": {
+    "ollama": {
+      "enabled": true,
+      "baseUrl": "http://127.0.0.1:11434",
+      "pullTimeoutMs": 600000
+    },
+    "opencode": {
+      "enabled": true,
+      "baseUrl": "http://127.0.0.1:4096",
+      "fallbackBaseUrls": ["http://127.0.0.1:28894"],
+      "api": "auto",
+      "username": "opencode"
+    },
+    "openbot": {
+      "enabled": true
+    },
+    "codex": {
+      "enabled": true,
+      "command": "codex",
+      "defaultSandbox": "read-only",
+      "defaultApproval": "never",
+      "skipGitRepoCheck": true
+    }
+  }
+}
